@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>泡泡糖果冒險 — 三消＋RPG</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; overflow: hidden; background: #ffeef6; font-family: "PingFang TC", "Microsoft JhengHei", sans-serif; }
+    #app { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; }
+    canvas { display: block; touch-action: none; border-radius: 12px; box-shadow: 0 8px 32px rgba(231,84,128,.25); }
+    /* UI 層：HTML/CSS 疊加 Canvas */
+    #ui { position: absolute; pointer-events: none; }
+    .bar-wrap { position: absolute; }
+    .bar-label { font-size: 12px; font-weight: 700; color: #7a4a63; text-shadow: 0 1px 0 #fff; margin-bottom: 2px; }
+    .bar { height: 14px; border-radius: 8px; background: rgba(255,255,255,.75); border: 2px solid rgba(255,255,255,.95); box-shadow: 0 1px 4px rgba(150,90,120,.3); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 6px; transition: width .45s ease; }
+    #player-fill { background: linear-gradient(90deg, #ff8fab, #ff5c8a); }
+    #boss-fill { background: linear-gradient(90deg, #c39bff, #8b5cf6); }
+    #boss-countdown {
+      position: absolute; transform: translateX(-50%);
+      background: rgba(139,92,246,.92); color: #fff; font-size: 12px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    #boss-countdown.danger { background: #ff2e7e; animation: pulse .5s infinite alternate; }
+    @keyframes pulse { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.12); } }
+    #weak-tip {
+      position: absolute; transform: translateX(-50%); white-space: nowrap;
+      font-size: 12px; font-weight: 700; color: #e75480; text-shadow: 0 1px 0 #fff;
+    }
+    #result {
+      position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+      background: rgba(90,50,80,.45); pointer-events: auto; border-radius: 12px;
+    }
+    #result.show { display: flex; }
+    .result-card {
+      background: #fff7fb; border-radius: 24px; padding: 28px 36px; text-align: center;
+      box-shadow: 0 12px 40px rgba(150,60,110,.35); max-width: 82%;
+    }
+    .result-card h1 { font-size: 30px; color: #e75480; margin-bottom: 8px; }
+    .result-card p { color: #7a4a63; margin-bottom: 18px; line-height: 1.6; }
+    .result-card button {
+      pointer-events: auto; border: none; cursor: pointer;
+      background: linear-gradient(90deg, #ff8fab, #ff5c8a); color: #fff;
+      font-size: 17px; font-weight: 700; padding: 12px 34px; border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(255,92,138,.45);
+    }
+    .result-card button:active { transform: scale(.96); }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <canvas id="game"></canvas>
+    <div id="ui">
+      <div class="bar-wrap" id="player-bar">
+        <div class="bar-label" id="player-label">夥伴 HP</div>
+        <div class="bar"><div class="bar-fill" id="player-fill"></div></div>
+      </div>
+      <div class="bar-wrap" id="boss-bar">
+        <div class="bar-label" id="boss-label">糖果史萊姆王 HP</div>
+        <div class="bar"><div class="bar-fill" id="boss-fill"></div></div>
+      </div>
+      <div id="boss-countdown"></div>
+      <div id="weak-tip"></div>
+      <div id="result">
+        <div class="result-card">
+          <h1 id="result-title"></h1>
+          <p id="result-text"></p>
+          <button id="again">再玩一次</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
